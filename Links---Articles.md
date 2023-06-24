@@ -6,7 +6,7 @@ A list of articles on the gold parser website on topics strongly related to the 
 Articles - [http://www.goldparser.org/articles/index.htm](http://www.goldparser.org/articles/index.htm)  
 Articles - Computer Science Quotes - [http://www.goldparser.org/articles/quotes.htm](http://www.goldparser.org/articles/quotes.htm)  
 
-### 6.2. Articles - Parsing Concepts)  
+### 6.2. Articles - Parsing Concepts  
 Articles - Glossary - [http://www.goldparser.org/doc/grammars/glossary.htm](http://www.goldparser.org/doc/grammars/glossary.htm)  
 Articles - What is a Parser? - [http://www.goldparser.org/articles/parser.htm](http://www.goldparser.org/articles/parser.htm)  
 Articles - Regular Expressions - [http://www.goldparser.org/articles/regular-expressions.htm](http://www.goldparser.org/articles/regular-expressions.htm)  

@@ -72,32 +72,3 @@
 [VB6 snippet](http://www.goldparser.org/engine/1/vb6/doc/engine-skeleton-vb6.htm)
 [VB.Net snippet](http://www.goldparser.org/engine/1/vb6/doc/index-add-to-vb.htm)  
   
-### 5. Documentation  
-  
-The documentation for the builder and all the various engines available  
-  
-### 5.1. Documentation Home
-[Documentation](http://www.goldparser.org/doc/index.htm)  
-[Grammar Documentation](http://www.goldparser.org/doc/grammars/index.htm)  
-  
-### 5.2. Builder CMD Documentation
-[Builder CMD Documentation](http://www.goldparser.org/doc/builder-cmd/index.htm)  
-[goldbuild - GOLD Builder](http://www.goldparser.org/doc/builder-cmd/goldbuild.htm)  
-[goldprog - Skeleton Program Creator](http://www.goldparser.org/doc/builder-cmd/goldprog.htm)  
-[goldtest - Grammar Tester](http://www.goldparser.org/doc/builder-cmd/goldtest.htm)  
-[goldwebpage - Webpage Creator](http://www.goldparser.org/doc/builder-cmd/goldwebpage.htm)  
-[yacctogold - YACC to GOLD Converter](http://www.goldparser.org/doc/builder-cmd/yacctogold.htm)  
-  
-### 5.3. Engine Documentation
-[.Net Engine by Vladimir Morozov](http://www.goldparser.org/engine/1/net/morozov/doc/index.html)  
-[.Net Calitha Engine by Robert van Loenhout](http://www.goldparser.org/engine/1/net/van-loenhout/doc/index.html)  
-[.Net Module by Marcus Klimstra](http://www.goldparser.org/engine/1/net/klimstra/doc/index.html)  
-[Java Engine by Matthew Hawkins](http://www.goldparser.org/engine/1/java/doc/index.html)  
-[ActiveX DLL by Devin Cook](http://www.goldparser.org/engine/1/vb6/doc/index.htm)  
-  
-### 5.4. Developer Documentation
-[pseudo code - NOT AVAILABLE](http://www.goldparser.org/doc/engine-pseudo/index.htm)  
-[Program Templates](http://www.goldparser.org/doc/templates/index.htm)  
-[EGT File Format Documentation](http://www.goldparser.org/doc/egt/index.htm)  
-[CGT File Format Documentation](http://www.goldparser.org/doc/cgt/index.htm)  
-  

@@ -5,7 +5,7 @@
 [[4. The Grammar tables | The-grammar-tables]]  
 [[5. The Egt file format | The-egt-file-format]]  
 [[6. The Parser | The-Parser]]  
-[[7. The Lexer | The-Lexer]]  
+[[7. The Lexer | The-Lexer]]
 ***
 [[Links|]]  
 [[1. Home | Home]]  

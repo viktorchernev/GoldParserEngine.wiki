@@ -10,7 +10,7 @@ Gold vs Yacc - [http://www.goldparser.org/about/comparison-yacc.htm](http://www.
 Freeware License Agreement - [http://www.goldparser.org/about/license.htm](http://www.goldparser.org/about/license.htm)  
 Proposed Changes to GOLD Parsing System - [http://www.goldparser.org/about/future-work.htm](http://www.goldparser.org/about/future-work.htm)  
   
-Information About Each Release - [](http://www.goldparser.org/about/revision-history.htm)  
+Information About Each Release - [http://www.goldparser.org/about/revision-history.htm](http://www.goldparser.org/about/revision-history.htm)  
 Versions Released in 2001 - [http://www.goldparser.org/about/revision-history-2001.htm](http://www.goldparser.org/about/revision-history-2001.htm)  
 Versions Released in 2002 - [http://www.goldparser.org/about/revision-history-2002.htm](http://www.goldparser.org/about/revision-history-2002.htm)  
 Versions Released in 2003 - [http://www.goldparser.org/about/revision-history-2003.htm](http://www.goldparser.org/about/revision-history-2003.htm)  

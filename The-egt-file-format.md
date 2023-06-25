@@ -9,21 +9,21 @@ EGT is a proper file format (although a relatively simple one) that the authors 
 
 EGT files consist of byte, boolean, integer and string values - strings are zero terminated, and the other tree are of fixed size, naturally. Those values represent Entries and Records. There is also one more entity - the file header.
 
-`Record`
-`.int EntriesCount`
-`.List<Entry> Entries`
+	Record
+	.int EntriesCount
+	.List<Entry> Entries
+    
+	Entry
+	.object Data
+	.EntryType Type
   
-`Entry
-.object Data
-.EntryType Type`
-  
-`EntryType`
-`.Empty`
-`.UInt16`
-`.String`
-`.Boolean`
-`.Byte`
-`.Error`
+	EntryType
+	.Empty
+	.UInt16
+	.String
+	.Boolean
+	.Byte
+	.Error
   
   
 ### How do you read an EGT file?

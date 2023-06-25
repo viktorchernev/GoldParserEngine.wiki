@@ -1,35 +1,32 @@
 ### What are .egt files?  
   
-There are two types of files that the Gold Parser System uses - ".grm" and ".egt". GRM files are text files that contain grammar definitions(like regular expressions and BNFs), while the EGT files are the compiled grammar tables that the parser engine will load and use. I believe EGT stands for "Enhanced Grammar Tables"
+There are two types of files that the Gold Parser System uses - ".grm" and ".egt". GRM files are text files that contain grammar definitions(like regular expressions and productions in Backus–Naur Forms), while the EGT files are the compiled grammar tables that the parser engine will load and use. EGT stands for "Enhanced Grammar Tables"
   
-EGT is a proper file format(although a relatively simple one) that the authors of the Gold Parser System have apparently developed, and one that I was not able to find documentation
-	on, god forbid tools to work with, so I had to look through the code on my own and develop
-	my own tools for reading it as text, which I will share with you.
+EGT is a proper file format (although a relatively simple one) that the authors of the Gold Parser System have apparently developed, and one that I was not able to find documentation on (there is one though, it's just not that easy to find in the official website: [Enhanced Grammar Tables](http://www.goldparser.org/doc/egt/index.htm)), god forbid tools to work with, so I had to look through the code on my own and develop my own tools for reading it as text, which I will share with you.
 
 
 ### What is inside an .egt file?
 
-	EGT files consist of byte, boolean, integer and string values - strings are zero terminated,
-	and the other tree are of fixed size, naturally. Those values represent Entries and Records.
-	There is also one more entity - the file header.
+EGT files consist of byte, boolean, integer and string values - strings are zero terminated, and the other tree are of fixed size, naturally. Those values represent Entries and Records. There is also one more entity - the file header.
 
-	Record
-		.int EntriesCount
-		.List<Entry> Entries
-			Entry
-				.object Data
-				.EntryType Type
-
-	EntryType
-		.Empty
-		.UInt16
-		.String
-		.Boolean
-		.Byte
-		.Error
-
-
-How do you read an EGT file?
+`Record`
+`.int EntriesCount`
+`.List<Entry> Entries`
+  
+`Entry
+.object Data
+.EntryType Type`
+  
+`EntryType`
+`.Empty`
+`.UInt16`
+`.String`
+`.Boolean`
+`.Byte`
+`.Error`
+  
+  
+### How do you read an EGT file?
 
 	At the beginning of the file is the file header, which is a zero-terminated string
 	that should be something like this: "GOLD Parser Tables/v5.0". If it does not start

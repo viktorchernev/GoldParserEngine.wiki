@@ -31,6 +31,8 @@ InitialStates are used in the original loading process to set the initial states
 	
 	CharacterSetList
 	.List<CharacterSet> Sets
+  
+	CharacterSet
 	.List<CharacterRange> Ranges
   
 	CharacterRange
@@ -40,100 +42,87 @@ InitialStates are used in the original loading process to set the initial states
 The CharacterSetList is a list of CharacterSet, and each CharacterSet is a list of CharacterRange. 
 	
 MOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOAR
+  	
+### 5. SymbolList
 	
+	SymbolList
+	.List<Symbol> Symbols
+  
+	Symbol
+	.string Name
+	.SymbolType Type
+	.Group Group
+  
+	SymbolType
+	.Nonterminal
+	.Content
+	.Noise
+	.End
+	.GroupStart
+	.GroupEnd
+	.Error
+  
+Those are the symbols - it is pretty much self explanatory. Symbols that are terminals are described with regular expressions in the grammar and are of type SymbolType.Content, and those that are nonterminals are described with Bakhus-Naur forms. Noise symbols represent comments and are entirely skipped. End refers to EOF (End Of File) symbol, that is returned when the end of the source file is reached.
 	
-	5. SymbolList
-	
-		SymbolList
-			.List<Symbol> Symbols
-				.string Name
-				.SymbolType Type
-				.Group Group
+GroupStart and GroupEnd symbols ... MOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOAR
+  
+### 6. GroupList
+  
+	GroupList
+	.List<Group> Groups
+  
+	Group	
+	.string Name
+	.List<int> Nesting
+	.Symbol Container
+	.Symbol Start
+	.Symbol End
+	.GroupAdvanceMode Advance
+	.GroupEndingMode Ending
+  
+	GroupAdvanceMode
+	.Token
+	.Character
 		
-		SymbolType
-			.Nonterminal
-			.Content
-			.Noise
-			.End
-			.GroupStart
-			.GroupEnd
-			.Error
-		
-	Those are the symbols - it is pretty much self explanatory.
-	Symbols that are terminals are described with regular expressions in the grammar and 
-	are of type SymbolType.Content, and those that are nonterminals are described with
-	Bakhus-Naur forms. Noise symbols represent comments and are entirely skipped. End 
-	refers to EOF (End Of File) symbol, that is returned when the end of the source file 
-	is reached.
+	GroupEndingMode
+	.Open
+	.Closed
 	
-	GroupStart and GroupEnd symbols ...
-	MOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOAR
-	MOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOAR
-	MOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOAR
+MOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOAR
+  	
+### 7. ProductionList
+  
+	ProductionList
+	.List<Production> Productions
+  
+	Production
+	.Symbol Head
+	.SymbolList Handle
 	
-	
-	
-	6. GroupList
-	
-		GroupList
-			.List<Group> Groups
-				.string Name
-				.List<int> Nesting
-				
-				.Symbol Container
-				.Symbol Start
-				.Symbol End
+Like Symbols, productions are pretty much self explanatory. The Head is the Symbol at the left hand side of the production, and the Handle stores the symbols at the right hand side of the production.
+ 
+### 8. FAStateList
 
-				.GroupAdvanceMode Advance
-				.GroupEndingMode Ending
-		
-		GroupAdvanceMode
-			.Token
-			.Character
-		
-		GroupEndingMode
-			.Open
-			.Closed
-	
-	MOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOAR
-	MOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOAR
-	MOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOAR
-	
-	
-	
-	7. ProductionList
-		
-		ProductionList
-			.List<Production> Productions
-				.Symbol Head
-				.SymbolList Handle
-	
-	Like Symbols, productions are pretty much self explanatory. The Head is the
-	Symbol at the left hand side of the production, and the Handle stores the
-	symbols at the right hand side of the production.
-	
-	
-	
-	8. FAStateList
-
-		FAStateList
-			.Symbol ErrorSymbol
-			.int InitialState
-			.List<FAState> States
-				.Symbol Accept
-				.FAEdgeList Edges
-					.List<FAEdge> Edges
-						.int Target
-						.CharacterSet Characters
-
-		MOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOAR
-		MOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOAR
-		MOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOAR
-
-
-
-	8. LRStateList
-	
+	FAStateList
+	.Symbol ErrorSymbol
+	.int InitialState
+	.List<FAState> States
+  
+	FAState
+	.Symbol Accept
+	.FAEdgeList Edges
+  
+	FAEdgeList
+	.List<FAEdge> Edges
+  
+	FAEdge
+	.int Target
+	.CharacterSet Characters
+  
+MOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOAR
+  
+### 9. LRStateList
+  
 		LRStateList
 			.int InitialState
 			.List<LRState> States
@@ -141,16 +130,15 @@ MOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOAR
 					.Symbol Symbol
 					.int Value
 					.LRActionType Type
-		
-		LRActionType
-			.Shift
-			.Reduce
-			.Goto
-			.Accept
-			.Error
-	
-	
-	Consider the code below:
+  
+	LRActionType
+	.Shift
+	.Reduce
+	.Goto
+	.Accept
+	.Error
+  
+Consider the code below:
 	
 	1	_CurrentLALR = LRStateList.InitialState;
 	2	LRState lRState = LRStateList[_CurrentLALR];

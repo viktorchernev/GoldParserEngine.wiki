@@ -123,13 +123,17 @@ MOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOAR
   
 ### 9. LRStateList
   
-		LRStateList
-			.int InitialState
-			.List<LRState> States
-				.List<LRAction> Actions
-					.Symbol Symbol
-					.int Value
-					.LRActionType Type
+	LRStateList
+	.int InitialState
+	.List<LRState> States
+  
+	LRState
+	.List<LRAction> Actions
+  
+	LRAction
+	.Symbol Symbol
+	.int Value
+	.LRActionType Type
   
 	LRActionType
 	.Shift
@@ -139,17 +143,11 @@ MOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOARMOAR
 	.Error
   
 Consider the code below:
+  
+1) _CurrentLALR = LRStateList.InitialState;
+2) LRState lRState = LRStateList[_CurrentLALR];
+3) LRAction lRAction = lRState[token.Symbol];
 	
-	1	_CurrentLALR = LRStateList.InitialState;
-	2	LRState lRState = LRStateList[_CurrentLALR];
-	3	LRAction lRAction = lRState[token.Symbol];
-	
-	There is a int variable "_CurrentLALR" in the parser that keeps the state index
-	the parser is in at any given moment, and it is set to InitialState before parsing 
-	a file (1). We can get the curent state by using that variable (2), from where we
-	get the appropriate action, by using the symbol being parsed (3).
-
-	An LRAction is an object that describes a change of the state of the parser that
-	need to be done - or an action that need to be taken, if you will. More on that in
-	chapter "? THE PARSER", but it is worth mentioning that Goto Actions are not used 
-	anywhere in the code.
+There is a int variable "_CurrentLALR" in the parser that keeps the state index the parser is in at any given moment, and it is set to InitialState before parsing a file (1). We can get the curent state by using that variable (2), from where we get the appropriate action, by using the symbol being parsed (3).
+  
+An LRAction is an object that describes a change of the state of the parser that need to be done - or an action that need to be taken, if you will. More on that in chapter "? THE PARSER", but it is worth mentioning that Goto Actions are not used anywhere in the code.

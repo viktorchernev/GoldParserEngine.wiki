@@ -32,56 +32,52 @@ You can also get information from the parser and do stuff after each call to Par
 		response = parser.Parse();
 		switch (response)
 		{
-			case ParseMessage.LexicalError:					//Cannot recognize token
+			case ParseMessage.LexicalError:		//Cannot recognize token
 			//show appropriate error message
 			done = true;
 			break;
 
-			case ParseMessage.SyntaxError:					//Expecting a different token
+			case ParseMessage.SyntaxError:		//Expecting a different token
 			//show appropriate error message
 			done = true;
 			break;
 
-			case ParseMessage.Reduction:					//Done reduce action
+			case ParseMessage.Reduction:		//Done reduce action
 			//can also do stuff here
 			break;
 
-                case ParseMessage.Accept:							//Accepted!
-                    var root = (Reduction)parser.CurrentReduction;  //The root node!                                  
-                    done = true;
-                    //do stuff here
-                    break;
+			case ParseMessage.Accept:		//Accepted!
+			var root = (Reduction)parser.CurrentReduction;  //The root node!                                  
+			done = true;
+			//do stuff here
+			break;
 
-                case ParseMessage.TokenRead:						//Token was produced from the lexer
-					//can also do stuff here
-                    break;
+			case ParseMessage.TokenRead:		//Token was produced from the lexer
+			//can also do stuff here
+			break;
 
-                case ParseMessage.InternalError:					//Grammar is corrupt
-					//show appropriate error message
-                    done = true;
-                    break;
+			case ParseMessage.InternalError:	//Grammar is corrupt
+			//show appropriate error message
+			done = true;
+			break;
 
-                case ParseMessage.NotLoadedError:					//Tables not loaded
-					//show appropriate error message
-                    done = true;
-                    break;
+			case ParseMessage.NotLoadedError:	//Tables not loaded
+			//show appropriate error message
+			done = true;
+			break;
 
-                case ParseMessage.GroupError:						//Runaway group - Unexpected end of file
-					//show appropriate error message
-                    done = true;
-                    break;
-			}
+			case ParseMessage.GroupError:		//Runaway group - Unexpected end of file
+			//show appropriate error message
+			done = true;
+			break;
 		}
-
-
-	5. Get the parse tree and use your custom logic to translate it to a syntax tree
-	that is much more convenient to work with then the parse tree:
-	
-		Reduction parseTreeRoot = (Reduction)parser.CurrentReduction;
-
-
-
-How to get parse information?
+	}
+  
+### 5. Get the parse tree and use your custom logic to translate it to a syntax tree that is much more convenient to work with then the parse tree:
+  
+	Reduction parseTreeRoot = (Reduction)parser.CurrentReduction;
+  
+### How to get parse information?
 
 	1. CurrentReduction
 

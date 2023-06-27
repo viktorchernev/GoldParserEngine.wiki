@@ -15,3 +15,5 @@
 [[5. Documentation | Documentation]]  
 [[6. Articles | Articles]]  
 [[7. GOLD Meta Language | GOLD-Meta-Language]]
+***
+[[Pseudo Code|]]

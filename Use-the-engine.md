@@ -32,41 +32,49 @@ You can also get information from the parser and do stuff after each call to Par
 		response = parser.Parse();
 		switch (response)
 		{
-			case ParseMessage.LexicalError:		//Cannot recognize token
+			//Cannot recognize token
+			case ParseMessage.LexicalError:
 			//show appropriate error message
 			done = true;
 			break;
 
-			case ParseMessage.SyntaxError:		//Expecting a different token
+			//Expecting a different token
+			case ParseMessage.SyntaxError:
 			//show appropriate error message
 			done = true;
 			break;
 
-			case ParseMessage.Reduction:		//Done reduce action
+			//Done reduce action
+			case ParseMessage.Reduction:
 			//can also do stuff here
 			break;
 
-			case ParseMessage.Accept:		//Accepted!
+			//Accepted!
+			case ParseMessage.Accept:
 			var root = (Reduction)parser.CurrentReduction;  //The root node!                                  
 			done = true;
 			//do stuff here
 			break;
 
-			case ParseMessage.TokenRead:		//Token was produced from the lexer
+			//Token was produced from the lexer
+			case ParseMessage.TokenRead:
 			//can also do stuff here
 			break;
 
-			case ParseMessage.InternalError:	//Grammar is corrupt
+			//Grammar is corrupt
+			case ParseMessage.InternalError:
 			//show appropriate error message
 			done = true;
 			break;
 
-			case ParseMessage.NotLoadedError:	//Tables not loaded
+			//Tables not loaded
+			case ParseMessage.NotLoadedError:
 			//show appropriate error message
 			done = true;
 			break;
 
-			case ParseMessage.GroupError:		//Runaway group - Unexpected end of file
+			//Runaway group - Unexpected end of file
+			case ParseMessage.GroupError:
 			//show appropriate error message
 			done = true;
 			break;

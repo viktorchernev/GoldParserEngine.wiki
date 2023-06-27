@@ -1,4 +1,4 @@
-### How to use the Gold Parser engine?
+## How to use the Gold Parser engine?
   
 In few words, in this order: instantiate the parser, load the grammar table file, open a source file for parsing, call Parse() until accepted, and finally walk through the parse tree to construct a syntax tree that is much easier to work with, then with the raw parse tree. 
   
@@ -76,36 +76,29 @@ You can also get information from the parser and do stuff after each call to Par
 ### 5. Get the parse tree and use your custom logic to translate it to a syntax tree that is much more convenient to work with then the parse tree:
   
 	Reduction parseTreeRoot = (Reduction)parser.CurrentReduction;
+***
+## How to get parse information?
   
-### How to get parse information?
-
-	1. CurrentReduction
-
-		When the Parse() method returns a Reduce, this method will contain the current Reduction.
-		Otherwise, null is returned (1) or (2).
-		
-		1)	object currentReduction = parser.CurrentReduction;
-		2)	Reduction currentReduction = (Reduction)parser.CurrentReduction;
-
-
-	2. CurrentToken()
-	
-		When the Parse() method returns TokenRead, this method will return that last read token (1).
-		
-		1) Token token = parser.CurrentToken();
-	
-	
-	3. ExpectedSymbols()
-	
-		If the Parse() method returns a SyntaxError, this method will return a list of the symbols 
-		the parser expected. Many compilers present such information to the user - something like
-		"Syntax error on line 10, col 22 - expected integer_value, string_value or semicolon" e.g.
-
-		1)	SymbolList symbolList = parser.ExpectedSymbols();
-
-
-
-How to get information about the parser and the loaded grammar?
+### 1. CurrentReduction
+  
+When the Parse() method returns a Reduce, this method will contain the current Reduction. Otherwise, null is returned (1) or (2).
+  		
+	1) object currentReduction = parser.CurrentReduction;
+	2) Reduction currentReduction = (Reduction)parser.CurrentReduction;
+  
+### 2. CurrentToken()
+  
+When the Parse() method returns TokenRead, this method will return that last read token (1).
+  
+	1) Token token = parser.CurrentToken();
+  
+### 3. ExpectedSymbols()
+  
+If the Parse() method returns a SyntaxError, this method will return a list of the symbols the parser expected. Many compilers present such information to the user - something like "Syntax error on line 10, col 22 - expected integer_value, string_value or semicolon" e.g.
+  
+	1) SymbolList symbolList = parser.ExpectedSymbols();
+***
+## How to get information about the parser and the loaded grammar?
 
 	1. About()
 	

@@ -51,7 +51,7 @@ You can also get information from the parser and do stuff after each call to Par
 
 			//Accepted!
 			case ParseMessage.Accept:
-			var root = (Reduction)parser.CurrentReduction;  //The root node!                                  
+			var root = (Reduction)parser.CurrentReduction;  //The root node!
 			done = true;
 			//do stuff here
 			break;
@@ -107,74 +107,60 @@ If the Parse() method returns a SyntaxError, this method will return a list of t
 	1) SymbolList symbolList = parser.ExpectedSymbols();
 ***
 ## How to get information about the parser and the loaded grammar?
-
-	1. About()
+  
+### 1. About()
+  	
+Returns the version of the parser - the string "GOLD Parser Engine; Version 5.0" (1)
+  
+	1) string info = parser.About();
+  
+### 2. Grammar() 
+  
+Returns metadata about the loaded grammar, as a grammar Properties object (1).
 	
-		Returns the version of the parser - the string "GOLD Parser Engine; Version 5.0" (1)
+	1) Properties properties = parser.Grammar();
+  
+### 3. SymbolTable() 
+  
+Returns a list of Symbols recognized by the grammar (1).
+  
+	1) SymbolList symbols = parser.SymbolTable();
+  
+### 4. ProductionTable() 
+  
+Returns a list of Productions recognized by the grammar (1).
+	
+	1) ProductionList productions = parser.ProductionTable();
+***
+## How to tweak the parser?
+  
+### 1. TrimReductions
+  
+When this option is set to true, and there is a production that has a single nonterminal Symbol on the right hand side (A -> B; for example), if this option is set to true there is not going to be a reduction, but the token values will be changed accordingly(1). To check if the option is set, use (2).
+  
+	1) parser.TrimReductions = true;
+	2) bool trim = parser.TrimReductions;
+***
+## How to interfere with the parsing process?
+  
+### 1. DiscardCurrentToken()
+  
+Removes the a token from the top of the input stack. For example, when the Parse() method returns TokenRead, you can obtain the token check the token with by calling CurrentToken(), and if it matches some criteria, remove it (1).
 		
-		1)	string info = parser.About();
-
-
-	2. Grammar() 
-	
-		Returns metadata about the loaded grammar, as a grammar Properties object (1).
-	
-		1)	Properties properties = parser.Grammar();
-
-
-	3. SymbolTable() 
-	
-		Returns a list of Symbols recognized by the grammar (1).
-	
-		1)	SymbolList symbols = parser.SymbolTable();
-
-
-	4. ProductionTable() 
-	
-		Returns a list of Productions recognized by the grammar (1).
-	
-		1)	ProductionList productions = parser.ProductionTable();
-
-
-
-How to tweak the parser?
-
-	1. TrimReductions
-
-		When this option is set to true, and there is a production that has a single nonterminal 
-		Symbol on the right hand side (A -> B; for example), if this option is set to true there
-		is not going to be a reduction, but the token values will be changed accordingly(1).
-		To check if the option is set, use (2).
-
-		1)	parser.TrimReductions = true;
-		2)	bool trim = parser.TrimReductions;
-
-
-
-How to interfere with the parsing process?
-
-	1. DiscardCurrentToken()
-	
-		Removes the a token from the top of the input stack. For example, when the Parse() method 
-		returns TokenRead, you can obtain the token check the token with by calling CurrentToken(), 
-		and if it matches some criteria, remove it (1).
-		
-		1)	
-		if(parser.CurrentToken().Data().ToString().Contains("undesired"))
-		{
-			Token discarded = parser.DiscardCurrentToken();
-		}
-	
-	
-	2. EnqueueInput(Token)
-	
-		EnqueueInput(Token) adds a token to the bottom of the stack (1).
-
-		1)	parser.EnqueueInput(token);
-
-
-	3. PushInput(Token)
-
-		PushInput(Token) adds a token to the top of the stack (1).
-
-		1)	parser.PushInput(token);
+	1)	
+	if(parser.CurrentToken().Data().ToString().Contains("undesired"))
+	{
+		Token discarded = parser.DiscardCurrentToken();
+	}
+  
+### 2. EnqueueInput(Token)
+  
+EnqueueInput(Token) adds a token to the bottom of the stack (1).
+  
+	1) parser.EnqueueInput(token);
+  
+### 3. PushInput(Token)
+  
+PushInput(Token) adds a token to the top of the stack (1).
+  
+	1) parser.PushInput(token);

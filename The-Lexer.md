@@ -102,64 +102,40 @@ First we produce a Token with LookaheadDFA()
 	}
   
 ## How LookaheadDFA() works?
-
-	This function implements the DFA for the parser's lexer and generate the actual
-	tokens.
-	
-	1. We declare a variable "Token result" that we will eventually return.
-	
-	2. We use Lookahead(1) to get the first character from the lookahead buffer.
-	
-		2.1 If Lookahead(1) can't read a character (returns empty string - ""), then
-		we have reached the end of the file, thus we set the result token to be EOF token
-		and proceed to 4.
-	
-	3. Otherwise, we set a loop:
-
-		3.1. We declare 4 int variables -  "currentDfa", "lastAcceptState", "lastAcceptPosition", 
-		and "currentPosition". "currentDfa" will store the current dfa state the lexer is in,
-		"currentPosition" - the current position or index of the current character in the lookahead
-		buffer, and "lastAcceptState", "lastAcceptPosition" will be assigned to after we have possible
-		accept states. For now "lastAcceptPosition = -1" and "lastAcceptState = -1", currentDfa becomes
-		the FAStateList.InitialState, and currentPosition is set to 1, because we will start from the
-		first symbol from the lookahead buffer. Note that currentPosition is 1 based, not 0 based.
-		
-		3.2. We declare a "bool done = false" flag and start the while loop that will execute 
-		while "done" is false. After the loop exits, we proceed to 4.
-	
-	4. Inside the loop, we first get a character - "Lookahead(currentPosition)", then if it is not 
-	empty (because if it is that would mean that end of file has been reached) we get the current state
-	"FAState currentFAState = FAStateList[currentDfa]" and loop through its edges. If an edge's 
-	character set contains our character, we set "target" to that edge's target.
-	
-	5. If we have a target (target > -1), we check if that target state has an Accept, and if so, we
-	set "lastAcceptState = target; lastAcceptPosition = currentPosition;". For a state to have an accept
-	this means that it is an accepting state. Accept is a Symbol, and if we stop the lexer here, we will
-	generate a token with that Accept Symbol. After that, we set "currentDfa = target;" and increment
-	currentPosition. If we don't have a target however (target == -1), done becomes true because we are
-	breaking out of the loop. While still in the loop, however, we check if we had an accept at all with
-	this token - "lastAcceptState == -1", and if so (we don't) we create a token with one character and
-	it is an error token. Otherwise, we create a token with the Accept symbol and the lastAcceptPosition.
-	We read the text in both cases with "LookaheadBuffer", that will remove the token text from the buffer.
-	we assign the newly created token to "result".
-	
-	4. Now outside of the while loop, we copy the _SysPosition to our "result" Token and return it.
-
-
+  
+This function implements the DFA for the parser's lexer and generate the actual tokens.
+  
+A. We declare a variable "Token result" that we will eventually return.  
+B. We use Lookahead(1) to get the first character from the lookahead buffer.
+  
+B.1. If Lookahead(1) can't read a character (returns empty string - ""), then we have reached the end of the file, thus we set the result token to be EOF token and proceed to 4.
+  
+C. Otherwise, we set a loop:
+  
+C.1. We declare 4 int variables -  "currentDfa", "lastAcceptState", "lastAcceptPosition", and "currentPosition". "currentDfa" will store the current dfa state the lexer is in, "currentPosition" - the current position or index of the current character in the lookahead buffer, and "lastAcceptState", "lastAcceptPosition" will be assigned to after we have possible accept states. For now "lastAcceptPosition = -1" and "lastAcceptState = -1", currentDfa becomes the FAStateList.InitialState, and currentPosition is set to 1, because we will start from the first symbol from the lookahead buffer. Note that currentPosition is 1 based, not 0 based.
+  
+C.2. We declare a "bool done = false" flag and start the while loop that will execute  while "done" is false. After the loop exits, we proceed to 4.
+  	
+D. Inside the loop, we first get a character - "Lookahead(currentPosition)", then if it is not empty (because if it is that would mean that end of file has been reached) we get the current state "FAState currentFAState = FAStateList[currentDfa]" and loop through its edges. If an edge's character set contains our character, we set "target" to that edge's target.
+  
+E. If we have a target (target > -1), we check if that target state has an Accept, and if so, we set "lastAcceptState = target; lastAcceptPosition = currentPosition;". For a state to have an accept this means that it is an accepting state. Accept is a Symbol, and if we stop the lexer here, we will generate a token with that Accept Symbol. After that, we set "currentDfa = target;" and increment currentPosition. If we don't have a target however (target == -1), done becomes true because we are breaking out of the loop. While still in the loop, however, we check if we had an accept at all with this token - "lastAcceptState == -1", and if so (we don't) we create a token with one character and it is an error token. Otherwise, we create a token with the Accept symbol and the lastAcceptPosition. We read the text in both cases with "LookaheadBuffer", that will remove the token text from the buffer. we assign the newly created token to "result".
+  
+D. Now outside of the while loop, we copy the _SysPosition to our "result" Token and return it.
+  
 	1)
 	Token result = new Token();
 	int currentDfa = FAStateList.InitialState;
-	int lastAcceptState = -1;										 			//Next byte in the input Stream
-	int lastAcceptPosition = -1;                                                //We have not yet accepted a character string
+	int lastAcceptState = -1;		//Next byte in the input Stream
+	int lastAcceptPosition = -1;            //We have not yet accepted a character string
 	int currentPosition = 1;
 	bool done = false;
 
-	string ch = Lookahead(1);													// Get first symbol from the lookahead buffer
-	if (ch != "" && Convert.ToInt32(ch[0]) != 65535)							// End of file is not reached
+	string ch = Lookahead(1);               // Get first symbol from the lookahead buffer
+	if (ch != "" && Convert.ToInt32(ch[0]) != 65535) // End of file is not reached
 	{
 		while (done == false)
 		{
-			ch = Lookahead(currentPosition);									//Get first x symbols from the lookahead buffer
+			ch = Lookahead(currentPosition);//Get first x symbols from the lookahead buffer
 			int target = -1;        
 			if (!string.IsNullOrEmpty(ch))               
 			{
@@ -208,20 +184,14 @@ First we produce a Token with LookaheadDFA()
 	}
 	result.Position().Copy(_SysPosition);
 	return result;
-
-
-
-How Lookahead(int charIndex) works?
-
-	Get a character from _LookaheadBuffer, and return it as string. If _LookaheadBuffer 
-	is too short, read more chars from _Source TextReader. returns _LookaheadBuffer[charIndex - 1]
-	
-	1. Check if we must read characters from the Stream, and read characters, if needed (1).
-	
-	2. If the buffer is still smaller than the index, we have reached the end of the text. 
-	In this case, return a null string (2).
-
-
+  
+## How Lookahead(int charIndex) works?
+  
+Get a character from _LookaheadBuffer, and return it as string. If _LookaheadBuffer is too short, read more chars from _Source TextReader. returns _LookaheadBuffer[charIndex - 1]
+  
+Check if we must read characters from the Stream, and read characters, if needed (1).
+If the buffer is still smaller than the index, we have reached the end of the text. In this case, return a null string (2).
+  
 	1)
 	if (charIndex > _LookaheadBuffer.Length)
 		for (int i = 0; i < charIndex - _LookaheadBuffer.Length; i++)
@@ -235,32 +205,22 @@ How Lookahead(int charIndex) works?
 	if (charIndex <= _LookaheadBuffer.Length)
 		return _LookaheadBuffer[charIndex - 1].ToString();
 	return "";
-
-
-
-How LookaheadBuffer(int count) works?
-
-	LookaheadBuffer gets first "count" number of symbols from _LookaheadBuffer, and removes
-	those symbols from the buffer. If we try to get more sybbols then the buffer contains,
-	the method returns the full buffer instead.
+  
+## How LookaheadBuffer(int count) works?
+  
+LookaheadBuffer gets first "count" number of symbols from _LookaheadBuffer, and removes those symbols from the buffer. If we try to get more sybbols then the buffer contains, the method returns the full buffer instead.
 
 	1)
 	if (count > _LookaheadBuffer.Length)
 		count = _LookaheadBuffer.Length;
 	return _LookaheadBuffer.Substring(0, count);
-
-
-
-
-How ConsumeBuffer(int n) works?
-
-	ConsumeBuffer advances _SysPosition according to the characters in _LookaheadBuffer 
-	and removes those characters from _LookaheadBuffer.
-	
-	This method advances _SysPosition with n number of characters, and Removes that number
-	of characters from the _LookaheadBuffer.
-
-
+  
+## How ConsumeBuffer(int n) works?
+  
+ConsumeBuffer advances _SysPosition according to the characters in _LookaheadBuffer and removes those characters from _LookaheadBuffer.
+  
+This method advances _SysPosition with n number of characters, and Removes that number of characters from the _LookaheadBuffer.
+  
 	1)
 	if (charCount > _LookaheadBuffer.Length) return;
 	for (int n = 0; n <= charCount - 1; n++)
@@ -272,11 +232,11 @@ How ConsumeBuffer(int n) works?
 				_SysPosition.Column = 0;
 				break;
 
-			case '\r':                      //carriage return
+			case '\r':          //carriage return
 				break;
 
-			case '\v':                      //vertical tab			   
-			case '\f':                      //form feed
+			case '\v':          //vertical tab			   
+			case '\f':          //form feed
 			default:
 				_SysPosition.Column ++;
 				break;

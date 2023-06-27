@@ -166,7 +166,8 @@ D. Now outside of the while loop, we copy the _SysPosition to our "result" Token
 				done = true;
 				if (lastAcceptState == -1)  // Lexer cannot recognize symbol
 				{
-					result.Parent = GrammarTable.GrammarSymbolList.GetFirstOfType(GrammarSymbolType.Error);
+					result.Parent = GrammarTable.GrammarSymbolList
+						.GetFirstOfType(GrammarSymbolType.Error);
 					result.Data = LookaheadBuffer(1);
 				}
 				else //Lexer can recognize symbol
